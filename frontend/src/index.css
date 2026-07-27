@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 30% 98%;
+    --foreground: 215 25% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    --primary: 217 91% 40%; /* deep finance blue */
+    --primary-foreground: 210 30% 98%;
+    --secondary: 214 32% 93%;
+    --secondary-foreground: 215 25% 15%;
+    --muted: 210 20% 95%;
+    --muted-foreground: 215 15% 45%;
+    --border: 214 20% 88%;
+    --success: 142 71% 35%;
+    --danger: 0 72% 51%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 30% 8%;
+    --foreground: 210 25% 95%;
+    --card: 222 25% 12%;
+    --card-foreground: 210 25% 95%;
+    --primary: 217 91% 65%;
+    --primary-foreground: 222 30% 8%;
+    --secondary: 222 20% 16%;
+    --secondary-foreground: 210 25% 95%;
+    --muted: 222 20% 16%;
+    --muted-foreground: 215 15% 65%;
+    --border: 222 15% 22%;
+    --success: 142 60% 50%;
+    --danger: 0 70% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary;
+  }
+  .btn-primary {
+    @apply rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply rounded-md border border-border px-4 py-2.5 text-sm font-medium hover:bg-secondary disabled:opacity-60;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: hsl(var(--muted));
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, hsla(0, 0%, 100%, 0.25), transparent);
+  animation: shimmer 1.5s infinite;
+}
