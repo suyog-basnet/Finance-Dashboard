@@ -54,7 +54,7 @@ finance-dashboard/
 │   └── src/
 │       ├── config/          env loader, TypeORM DataSource
 │       ├── entities/        every TypeORM entity (User, Transaction, Budget, ...)
-│       ├── migrations/      generated here after your first migration:generate
+│       ├── migrations/      InitialSchema migration (creates every table/enum/index)
 │       ├── repositories/    thin repository-pattern wrappers
 │       ├── services/        business logic for every feature area
 │       ├── controllers/     thin HTTP layer calling services
@@ -126,20 +126,29 @@ Set `VITE_API_BASE_URL` to your backend's API base, e.g. `http://localhost:4000/
 
 ## 8. TypeORM Migration Commands
 
-Run these from `backend/`:
+The initial schema migration is committed at
+`backend/src/migrations/1797951246192-InitialSchema.ts`, so a fresh database
+only needs it applied:
 
 ```bash
-# Generate a migration by diffing your entities against the actual database
-npm run migration:generate -- src/migrations/InitialSchema
+cd backend
 
-# Apply pending migrations
+# Apply pending migrations (creates every table, enum, index and foreign key)
 npm run migration:run
-
-# Roll back the most recent migration
-npm run migration:revert
 
 # Seed default income/expense categories
 npm run seed
+
+# Roll back the most recent migration (only if you need to reset)
+npm run migration:revert
+```
+
+If you add or change an entity later, generate a **new** migration by diffing
+your entities against the database, then apply it:
+
+```bash
+npm run migration:generate -- src/migrations/YourMigrationName
+npm run migration:run
 ```
 
 `synchronize` is set to `false` — schema changes always go through a migration, never automatic sync.
